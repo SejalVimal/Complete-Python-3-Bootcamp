@@ -26,7 +26,7 @@ const GESTURES = [
   {
     id: 'gun',
     name: 'Gun',
-    icon: Gun,
+    icon: Zap,
     description: 'Thumb + Index + Middle',
     color: 'hsl(var(--gun))',
     bgColor: 'hsl(var(--gun) / 0.1)',
