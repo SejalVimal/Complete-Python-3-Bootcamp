@@ -1,6 +1,6 @@
 import { Card } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
-import { Hand, Carrot, Gun } from 'lucide-react';
+import { Hand, Carrot, Zap } from 'lucide-react';
 
 const GESTURES = [
   {
