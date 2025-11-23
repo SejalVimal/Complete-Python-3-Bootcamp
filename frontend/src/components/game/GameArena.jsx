@@ -2,19 +2,16 @@ import { Card } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
 import { User, Bot, Loader2 } from 'lucide-react';
 
-const gestureData = {
-  carrot: {
-    name: 'Carrot',
-    image: 'https://images.unsplash.com/photo-1655983001070-3d70effc2847?w=300&h=300&fit=crop'
-  },
-  bunny: {
-    name: 'Bunny',
-    image: 'https://images.unsplash.com/photo-1560353063-fa92b58906e5?w=300&h=300&fit=crop'
-  },
-  gun: {
-    name: 'Gun',
-    image: 'https://images.unsplash.com/photo-1493851449704-07ee5725d916?w=300&h=300&fit=crop'
-  }
+const gestureEmojis = {
+  bunny: '🐰',
+  carrot: '🥕',
+  gun: '🔫'
+};
+
+const gestureNames = {
+  bunny: 'Bunny',
+  carrot: 'Carrot',
+  gun: 'Gun'
 };
 
 const GameArena = ({ playerChoice, computerChoice, result, isPlaying }) => {
@@ -52,15 +49,11 @@ const GameArena = ({ playerChoice, computerChoice, result, isPlaying }) => {
                 You
               </Badge>
               
-              <div className={`w-40 h-40 sm:w-48 sm:h-48 rounded-3xl bg-white border-4 border-primary/30 flex items-center justify-center overflow-hidden transition-all duration-500 ${
+              <div className={`w-32 h-32 sm:w-40 sm:h-40 rounded-3xl bg-gradient-to-br from-primary/20 to-primary/5 border-4 border-primary/30 flex items-center justify-center transition-all duration-500 ${
                 result === 'player' ? 'scale-110 pulse-glow' : result === 'computer' ? 'shake opacity-50' : ''
               }`}>
                 {playerChoice ? (
-                  <img 
-                    src={gestureData[playerChoice].image}
-                    alt={`${gestureData[playerChoice].name} gesture`}
-                    className="w-full h-full object-cover"
-                  />
+                  <span className="text-7xl sm:text-8xl">{gestureEmojis[playerChoice]}</span>
                 ) : (
                   <span className="text-4xl text-muted-foreground">?</span>
                 )}
@@ -68,7 +61,7 @@ const GameArena = ({ playerChoice, computerChoice, result, isPlaying }) => {
               
               {playerChoice && (
                 <p className="text-lg font-semibold text-primary">
-                  {gestureData[playerChoice].name}
+                  {gestureNames[playerChoice]}
                 </p>
               )}
             </div>
@@ -87,17 +80,13 @@ const GameArena = ({ playerChoice, computerChoice, result, isPlaying }) => {
                 Computer
               </Badge>
               
-              <div className={`w-40 h-40 sm:w-48 sm:h-48 rounded-3xl bg-white border-4 border-accent/30 flex items-center justify-center overflow-hidden transition-all duration-500 ${
+              <div className={`w-32 h-32 sm:w-40 sm:h-40 rounded-3xl bg-gradient-to-br from-accent/20 to-accent/5 border-4 border-accent/30 flex items-center justify-center transition-all duration-500 ${
                 result === 'computer' ? 'scale-110 pulse-glow' : result === 'player' ? 'shake opacity-50' : ''
               }`}>
                 {isPlaying && !computerChoice ? (
                   <Loader2 className="w-12 h-12 animate-spin text-accent" />
                 ) : computerChoice ? (
-                  <img 
-                    src={gestureData[computerChoice].image}
-                    alt={`${gestureData[computerChoice].name} gesture`}
-                    className="w-full h-full object-cover"
-                  />
+                  <span className="text-7xl sm:text-8xl">{gestureEmojis[computerChoice]}</span>
                 ) : (
                   <span className="text-4xl text-muted-foreground">?</span>
                 )}
@@ -105,7 +94,7 @@ const GameArena = ({ playerChoice, computerChoice, result, isPlaying }) => {
               
               {computerChoice && (
                 <p className="text-lg font-semibold text-accent">
-                  {gestureData[computerChoice].name}
+                  {gestureNames[computerChoice]}
                 </p>
               )}
             </div>

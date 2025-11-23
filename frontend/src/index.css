@@ -17,38 +17,38 @@ code {
 
 @layer base {
     :root {
-        /* Vibrant, playful color palette */
-        --background: 210 100% 98%;
+        /* Vibrant, energetic color palette */
+        --background: 240 100% 99%;
         --foreground: 220 20% 20%;
         
-        /* Primary - Vibrant Orange */
+        /* Primary - Electric Orange */
         --primary: 25 95% 58%;
         --primary-foreground: 0 0% 100%;
         --primary-glow: 25 95% 70%;
         
-        /* Secondary - Sunny Yellow */
-        --secondary: 45 98% 65%;
-        --secondary-foreground: 30 20% 20%;
+        /* Secondary - Vibrant Pink */
+        --secondary: 330 85% 65%;
+        --secondary-foreground: 0 0% 100%;
         
-        /* Accent - Fun Purple */
-        --accent: 270 70% 65%;
+        /* Accent - Electric Purple */
+        --accent: 270 75% 65%;
         --accent-foreground: 0 0% 100%;
         
-        /* Success - Fresh Green */
-        --success: 150 70% 55%;
+        /* Success - Neon Green */
+        --success: 150 75% 55%;
         --success-foreground: 0 0% 100%;
         
-        /* Carrot color - Orange Red */
-        --carrot: 15 90% 60%;
-        --carrot-glow: 15 90% 75%;
+        /* Bunny color - Hot Pink */
+        --bunny: 330 80% 65%;
+        --bunny-glow: 330 80% 80%;
         
-        /* Bunny color - Soft Pink */
-        --bunny: 330 75% 70%;
-        --bunny-glow: 330 75% 85%;
+        /* Carrot color - Bright Orange */
+        --carrot: 25 95% 58%;
+        --carrot-glow: 25 95% 75%;
         
-        /* Gun color - Bold Blue */
-        --gun: 220 85% 60%;
-        --gun-glow: 220 85% 75%;
+        /* Gun color - Electric Blue */
+        --gun: 220 90% 58%;
+        --gun-glow: 220 90% 75%;
         
         --card: 0 0% 100%;
         --card-foreground: 220 20% 20%;
@@ -63,12 +63,12 @@ code {
         --ring: 25 95% 58%;
         --radius: 1rem;
         
-        /* Game-specific tokens */
-        --game-bg-start: 210 100% 98%;
-        --game-bg-end: 180 100% 97%;
-        --shadow-playful: 0 8px 32px -8px hsl(25 95% 58% / 0.25);
-        --shadow-hover: 0 12px 40px -10px hsl(25 95% 58% / 0.35);
-        --shadow-glow: 0 0 30px hsl(var(--primary-glow) / 0.4);
+        /* Game-specific tokens - more vibrant */
+        --game-bg-start: 240 100% 99%;
+        --game-bg-end: 270 100% 98%;
+        --shadow-playful: 0 8px 32px -8px hsl(25 95% 58% / 0.3);
+        --shadow-hover: 0 12px 40px -10px hsl(25 95% 58% / 0.4);
+        --shadow-glow: 0 0 40px hsl(var(--primary-glow) / 0.5);
         --transition-bounce: 0.4s cubic-bezier(0.68, -0.55, 0.265, 1.55);
         --transition-smooth: 0.3s cubic-bezier(0.4, 0, 0.2, 1);
         
@@ -80,36 +80,36 @@ code {
     }
     
     .dark {
-        --background: 220 25% 12%;
-        --foreground: 210 20% 95%;
+        --background: 220 25% 10%;
+        --foreground: 210 20% 98%;
         --primary: 25 95% 58%;
         --primary-foreground: 0 0% 100%;
         --primary-glow: 25 95% 70%;
-        --secondary: 45 98% 65%;
-        --secondary-foreground: 30 20% 20%;
-        --accent: 270 70% 65%;
+        --secondary: 330 85% 65%;
+        --secondary-foreground: 0 0% 100%;
+        --accent: 270 75% 65%;
         --accent-foreground: 0 0% 100%;
-        --success: 150 70% 55%;
+        --success: 150 75% 55%;
         --success-foreground: 0 0% 100%;
-        --carrot: 15 90% 60%;
-        --carrot-glow: 15 90% 75%;
-        --bunny: 330 75% 70%;
-        --bunny-glow: 330 75% 85%;
-        --gun: 220 85% 60%;
-        --gun-glow: 220 85% 75%;
-        --card: 220 25% 16%;
-        --card-foreground: 210 20% 95%;
-        --popover: 220 25% 16%;
-        --popover-foreground: 210 20% 95%;
-        --muted: 220 20% 20%;
-        --muted-foreground: 210 15% 65%;
+        --bunny: 330 80% 65%;
+        --bunny-glow: 330 80% 80%;
+        --carrot: 25 95% 58%;
+        --carrot-glow: 25 95% 75%;
+        --gun: 220 90% 58%;
+        --gun-glow: 220 90% 75%;
+        --card: 220 25% 14%;
+        --card-foreground: 210 20% 98%;
+        --popover: 220 25% 14%;
+        --popover-foreground: 210 20% 98%;
+        --muted: 220 20% 18%;
+        --muted-foreground: 210 15% 70%;
         --destructive: 0 62% 50%;
         --destructive-foreground: 0 0% 98%;
         --border: 220 20% 25%;
         --input: 220 20% 25%;
         --ring: 25 95% 58%;
-        --game-bg-start: 220 25% 12%;
-        --game-bg-end: 240 25% 14%;
+        --game-bg-start: 220 25% 10%;
+        --game-bg-end: 270 25% 12%;
         --chart-1: 220 70% 50%;
         --chart-2: 160 60% 45%;
         --chart-3: 30 80% 55%;
@@ -124,6 +124,9 @@ code {
     }
     body {
         @apply bg-background text-foreground;
+        background: linear-gradient(135deg, hsl(var(--game-bg-start)), hsl(var(--game-bg-end)));
+        background-attachment: fixed;
+        min-height: 100vh;
     }
     h1, h2, h3, h4, h5, h6 {
         font-family: 'Fredoka', 'Nunito', sans-serif;
@@ -136,7 +139,7 @@ code {
     }
     
     .text-gradient-primary {
-        background: linear-gradient(135deg, hsl(var(--primary)), hsl(var(--secondary)));
+        background: linear-gradient(135deg, hsl(var(--primary)), hsl(var(--accent)), hsl(var(--secondary)));
         -webkit-background-clip: text;
         -webkit-text-fill-color: transparent;
         background-clip: text;
@@ -214,10 +217,10 @@ code {
 
 @keyframes pulseGlow {
     0%, 100% {
-        box-shadow: 0 0 20px hsl(var(--primary) / 0.3);
+        box-shadow: 0 0 20px hsl(var(--primary) / 0.4);
     }
     50% {
-        box-shadow: 0 0 40px hsl(var(--primary) / 0.6);
+        box-shadow: 0 0 40px hsl(var(--primary) / 0.7), 0 0 60px hsl(var(--accent) / 0.4);
     }
 }
 
