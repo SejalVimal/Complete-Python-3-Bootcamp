@@ -1,37 +1,33 @@
 import { Card } from '@/components/ui/card';
-import { Button } from '@/components/ui/button';
-import { Hand, Carrot, Zap } from 'lucide-react';
+import { Badge } from '@/components/ui/badge';
 
 const GESTURES = [
   {
     id: 'carrot',
     name: 'Carrot',
-    icon: Carrot,
     description: 'Index finger',
     color: 'hsl(var(--carrot))',
     bgColor: 'hsl(var(--carrot) / 0.1)',
     borderColor: 'hsl(var(--carrot) / 0.3)',
-    emoji: '🥕'
+    image: 'https://images.unsplash.com/photo-1655983001070-3d70effc2847?w=400&h=400&fit=crop'
   },
   {
     id: 'bunny',
     name: 'Bunny',
-    icon: Hand,
     description: 'Index + Middle',
     color: 'hsl(var(--bunny))',
     bgColor: 'hsl(var(--bunny) / 0.1)',
     borderColor: 'hsl(var(--bunny) / 0.3)',
-    emoji: '🐰'
+    image: 'https://images.unsplash.com/photo-1560353063-fa92b58906e5?w=400&h=400&fit=crop'
   },
   {
     id: 'gun',
     name: 'Gun',
-    icon: Zap,
     description: 'Thumb + Index + Middle',
     color: 'hsl(var(--gun))',
     bgColor: 'hsl(var(--gun) / 0.1)',
     borderColor: 'hsl(var(--gun) / 0.3)',
-    emoji: '🔫'
+    image: 'https://images.unsplash.com/photo-1493851449704-07ee5725d916?w=400&h=400&fit=crop'
   }
 ];
 
@@ -39,12 +35,11 @@ const GestureSelector = ({ onSelect, disabled, selectedGesture }) => {
   return (
     <div className="slide-up">
       <h2 className="text-2xl font-bold text-center mb-6 text-foreground">
-        Choose Your Gesture
+        Choose Your Hand Signal
       </h2>
       
       <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 sm:gap-6 max-w-4xl mx-auto">
         {GESTURES.map((gesture) => {
-          const Icon = gesture.icon;
           const isSelected = selectedGesture === gesture.id;
           
           return (
@@ -61,12 +56,18 @@ const GestureSelector = ({ onSelect, disabled, selectedGesture }) => {
               }}
               onClick={() => !disabled && onSelect(gesture.id)}
             >
-              <div className="p-6 sm:p-8 text-center flex flex-col items-center">
+              <div className="p-4 sm:p-6 text-center flex flex-col items-center">
+                {/* Hand Signal Image */}
                 <div 
-                  className="w-20 h-20 sm:w-24 sm:h-24 rounded-full flex items-center justify-center mb-4"
-                  style={{ backgroundColor: gesture.color }}
+                  className="w-full h-48 sm:h-56 rounded-2xl mb-4 overflow-hidden"
+                  style={{ backgroundColor: 'white' }}
                 >
-                  <span className="text-5xl sm:text-6xl">{gesture.emoji}</span>
+                  <img 
+                    src={gesture.image}
+                    alt={`${gesture.name} hand gesture`}
+                    className="w-full h-full object-cover"
+                    loading="lazy"
+                  />
                 </div>
                 
                 <h3 className="text-2xl font-bold mb-2" style={{ color: gesture.color }}>
@@ -78,9 +79,15 @@ const GestureSelector = ({ onSelect, disabled, selectedGesture }) => {
                 </p>
                 
                 {isSelected && (
-                  <div className="absolute top-2 right-2 bg-primary text-primary-foreground rounded-full px-3 py-1 text-xs font-bold">
+                  <Badge 
+                    className="absolute top-3 right-3 text-xs font-bold"
+                    style={{ 
+                      backgroundColor: gesture.color,
+                      color: 'white'
+                    }}
+                  >
                     Selected
-                  </div>
+                  </Badge>
                 )}
               </div>
             </Card>
