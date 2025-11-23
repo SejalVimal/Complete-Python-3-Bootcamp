@@ -1,5 +1,13 @@
 {
   "appId": "com.bunnycarrotgun.app",
   "appName": "Bunny Carrot Gun",
-  "webDir": "build"
+  "webDir": "build",
+  "android": {
+    "buildOptions": {
+      "releaseType": "APK"
+    }
+  },
+  "server": {
+    "androidScheme": "https"
+  }
 }
